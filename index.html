@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BFRB Companion App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="phone">
+    <section class="screen active" id="screen-home">
+    <div class="status-bar">
+      <div>1:42</div>
+      <div class="status-icons" aria-hidden="true">
+        <div class="signal"><span></span><span></span><span></span><span></span></div>
+        <div class="wifi"></div>
+        <div class="battery"></div>
+      </div>
+    </div>
+
+    <section class="content">
+      <header class="hero">
+        <div class="leaf-badge" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M20 41c4-13 12-21 20-27" stroke="currentColor" stroke-linecap="round"/>
+            <path d="M26 23c-8 0-13-5-13-13 8 0 13 5 13 13Z" fill="currentColor" opacity=".55"/>
+            <path d="M32 17c-1-8 3-13 10-16 1 8-3 13-10 16Z" fill="currentColor" opacity=".75"/>
+            <path d="M35 30c-7 2-13-1-16-8 7-2 13 1 16 8Z" fill="currentColor" opacity=".7"/>
+            <path d="M27 36c-6 2-11 0-14-6 6-2 11 0 14 6Z" fill="currentColor" opacity=".55"/>
+          </svg>
+        </div>
+        <h1>Good afternoon,<span>Alex</span></h1>
+        <p>You’re doing great. Small steps lead to meaningful change. ♡</p>
+      </header>
+
+      <section class="card episodes-card" role="button" tabindex="0" onclick="openAlertModal()" onkeydown="handleEpisodeKey(event)">
+        <div class="episodes-heading">
+          <div class="episodes-title">Today’s Episodes</div>
+          <button class="read-more" type="button" onclick="event.stopPropagation(); showScreen('screen-summary')">Read more</button>
+        </div>
+        <div class="episodes-main">
+          <div class="round-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 35h16"/>
+              <path d="M18 35V22a6 6 0 0 1 12 0v13"/>
+              <path d="M14 35c2-2 4-5 4-9"/>
+              <path d="M30 26c0 4 2 7 4 9"/>
+              <path d="M21 39a3 3 0 0 0 6 0"/>
+              <path d="M24 6v4M12 11l3 3M36 11l-3 3"/>
+            </svg>
+          </div>
+
+          <div class="episode-number">3</div>
+          <div class="divider"></div>
+          <div class="recent">
+            <div class="clock" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v6l4 2"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="recent-label">Most Recent Alert</div>
+              <div class="recent-time">1:15 PM</div>
+            </div>
+          </div>
+        </div>
+        <div class="affirmation">
+          <div class="heart">♥</div>
+          <div>Awareness is progress. You’ve got this.</div>
+        </div>
+      </section>
+
+      <section class="card overview-card">
+        <div class="overview-header">
+          <h2>Weekly Overview</h2>
+          <button class="week-button" type="button">This Week <span>⌄</span></button>
+        </div>
+        <p class="overview-subtitle">Episodes per day</p>
+
+        <div class="chart">
+          <div class="y-axis">
+            <span>6</span>
+            <span>4</span>
+            <span>2</span>
+            <span>0</span>
+          </div>
+          <div class="chart-area" aria-label="Weekly episodes bar chart">
+            <div class="bar" style="--value:4" data-value="4" data-day="Mon"></div>
+            <div class="bar" style="--value:2" data-value="2" data-day="Tue"></div>
+            <div class="bar" style="--value:5" data-value="5" data-day="Wed"></div>
+            <div class="bar" style="--value:3" data-value="3" data-day="Thu"></div>
+            <div class="bar" style="--value:2" data-value="2" data-day="Fri"></div>
+            <div class="bar" style="--value:1" data-value="1" data-day="Sat"></div>
+            <div class="bar" style="--value:3" data-value="3" data-day="Sun"></div>
+          </div>
+        </div>
+
+        <div class="progress-note">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M19 41c4-13 12-21 20-27" stroke="currentColor" stroke-linecap="round"/>
+            <path d="M26 23c-8 0-13-5-13-13 8 0 13 5 13 13Z" fill="currentColor" opacity=".55"/>
+            <path d="M32 17c-1-8 3-13 10-16 1 8-3 13-10 16Z" fill="currentColor" opacity=".75"/>
+            <path d="M35 30c-7 2-13-1-16-8 7-2 13 1 16 8Z" fill="currentColor" opacity=".7"/>
+            <path d="M27 36c-6 2-11 0-14-6 6-2 11 0 14 6Z" fill="currentColor" opacity=".55"/>
+          </svg>
+          <div>You’re building awareness and making meaningful progress.</div>
+        </div>
+      </section>
+    </section>
+
+    <nav class="bottom-nav">
+      <div class="nav-row">
+        <div class="nav-item active">
+          <div class="nav-icon"><img src="icon/home.png" alt=""></div>
+          <span>Home</span>
+        </div>
+        <div class="nav-item" onclick="showScreen('screen-weekly-report')">
+          <div class="nav-icon"><img src="icon/graph-analysis.png" alt=""></div>
+          <span>Reports</span>
+        </div>
+        <div class="nav-item" onclick="showScreen('screen-settings')">
+          <div class="nav-icon"><img src="icon/settings.png" alt=""></div>
+          <span>Settings</span>
+        </div>
+      </div>
+      <div class="home-indicator"></div>
+    </nav>
+    </section>
+
+    <section class="modal-overlay" id="alert-modal" aria-hidden="true">
+      <div class="alert-modal" role="dialog" aria-modal="true" aria-labelledby="alert-title">
+        <div class="sparkle sparkle-one">✦</div>
+        <div class="sparkle sparkle-two">✦</div>
+        <div class="sparkle sparkle-three">✦</div>
+        <div class="sparkle sparkle-four">✦</div>
+        <div class="sparkle-dot"></div>
+
+        <div class="gesture-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 48V31c0-4 6-4 6 0v9"/>
+            <path d="M27 40V25c0-4 6-4 6 0v15"/>
+            <path d="M33 39V22c0-4 6-4 6 0v17"/>
+            <path d="M39 40V27c0-4 6-4 6 0v15"/>
+            <path d="M45 36l3-3c3-3 7 1 4 4L41 50c-5 6-15 5-19-1"/>
+            <path d="M18 18l-4-4M28 14V8M40 17l4-5"/>
+          </svg>
+          <span>♥</span>
+        </div>
+
+        <h2 id="alert-title">We noticed a possible<br>behaviour.</h2>
+        <p>Would you like to take action?</p>
+        <button class="modal-primary" type="button" onclick="showScreen('screen-detail')">View Details</button>
+        <button class="modal-secondary" type="button" onclick="closeAlertModal()">Dismiss</button>
+      </div>
+    </section>
+
+    <section class="screen detail-screen" id="screen-detail">
+      <div class="status-bar detail-status">
+        <div>2:34</div>
+        <div class="status-icons" aria-hidden="true">
+          <div class="signal"><span></span><span></span><span></span><span></span></div>
+          <div class="wifi"></div>
+          <div class="battery"></div>
+        </div>
+      </div>
+
+      <div class="detail-content">
+        <button class="back-button" type="button" onclick="showScreen('screen-home')" aria-label="Back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18 9 12l6-6"></path>
+          </svg>
+        </button>
+
+        <header class="detail-hero">
+          <span class="detail-dot"></span>
+          <div class="detail-sparkle detail-sparkle-left">✦</div>
+          <div class="detail-sparkle detail-sparkle-right">✦</div>
+          <div class="detail-bell" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 35h16"/>
+              <path d="M18 35V22a6 6 0 0 1 12 0v13"/>
+              <path d="M14 35c2-2 4-5 4-9"/>
+              <path d="M30 26c0 4 2 7 4 9"/>
+              <path d="M21 39a3 3 0 0 0 6 0"/>
+              <path d="M24 6v4M12 11l3 3M36 11l-3 3"/>
+            </svg>
+            <span>♥</span>
+          </div>
+          <h1>Behaviour Detected</h1>
+          <p>You’re not alone. Awareness is a powerful first step.</p>
+        </header>
+
+        <section class="detail-card">
+          <div class="detail-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="24" cy="24" r="17"></circle>
+              <path d="M24 13v12l8 6"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="detail-label">Detection Time</div>
+            <div class="detail-value">2:34 PM</div>
+            <div class="detail-copy">Today, 14 May 2025</div>
+          </div>
+        </section>
+
+        <section class="detail-card">
+          <div class="detail-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="15" y="7" width="18" height="34" rx="4"></rect>
+              <path d="M22 35h4"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="detail-label">Current Context</div>
+            <div class="detail-value">While using phone</div>
+            <div class="detail-copy">This helps you understand your triggers and patterns.</div>
+          </div>
+        </section>
+
+        <section class="comfort-card">
+          <div class="comfort-heart">♡</div>
+          <div>
+            <strong>It’s okay.</strong>
+            <p>Let’s try redirecting.</p>
+          </div>
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M19 41c4-13 12-21 20-27" stroke="currentColor" stroke-linecap="round"/>
+            <path d="M26 23c-8 0-13-5-13-13 8 0 13 5 13 13Z" fill="currentColor" opacity=".55"/>
+            <path d="M32 17c-1-8 3-13 10-16 1 8-3 13-10 16Z" fill="currentColor" opacity=".75"/>
+            <path d="M35 30c-7 2-13-1-16-8 7-2 13 1 16 8Z" fill="currentColor" opacity=".7"/>
+          </svg>
+        </section>
+
+        <button class="detail-primary" type="button" onclick="showScreen('screen-redirect')">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 41c4-13 12-21 20-27"></path>
+            <path d="M26 23c-8 0-13-5-13-13 8 0 13 5 13 13Z"></path>
+            <path d="M35 30c-7 2-13-1-16-8 7-2 13 1 16 8Z"></path>
+          </svg>
+          Try Substitute Action
+        </button>
+
+        <button class="detail-secondary" type="button" onclick="showScreen('screen-home')">I’ve Already Stopped</button>
+      </div>
+    </section>
+
+    <section class="screen redirect-screen" id="screen-redirect">
+      <div class="status-bar detail-status">
+        <div>2:34</div>
+        <div class="status-icons" aria-hidden="true">
+          <div class="signal"><span></span><span></span><span></span><span></span></div>
+          <div class="wifi"></div>
+          <div class="battery"></div>
+        </div>
+      </div>
+
+      <div class="redirect-content">
+        <button class="back-button" type="button" onclick="showScreen('screen-detail')" aria-label="Back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18 9 12l6-6"></path>
+          </svg>
+        </button>
+
+        <h1 class="redirect-title">Try This Instead</h1>
+
+        <section class="wearable-hero" aria-label="Press and hold textured wearable">
+          <span class="redirect-dot dot-one"></span>
+          <span class="redirect-dot dot-two"></span>
+          <span class="redirect-dot dot-three"></span>
+          <span class="redirect-heart">♥</span>
+          <img class="redirect-action-img" src="image/redirect-action.png" alt="Hand pressing the textured area on a wearable">
+        </section>
+
+        <section class="redirect-instruction">
+          <div class="redirect-heart-icon">♡</div>
+          <p>Press and hold the textured area on your wearable. Focus on the sensation for a few seconds.</p>
+        </section>
+
+        <section class="redirect-note">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M19 41c4-13 12-21 20-27" stroke="currentColor" stroke-linecap="round"/>
+            <path d="M26 23c-8 0-13-5-13-13 8 0 13 5 13 13Z" fill="currentColor" opacity=".55"/>
+            <path d="M32 17c-1-8 3-13 10-16 1 8-3 13-10 16Z" fill="currentColor" opacity=".75"/>
+            <path d="M35 30c-7 2-13-1-16-8 7-2 13 1 16 8Z" fill="currentColor" opacity=".7"/>
+          </svg>
+          <p>Redirecting your hands can help build new, kinder patterns.</p>
+        </section>
+
+        <button class="redirect-done" type="button" onclick="showScreen('screen-home')">Done</button>
+      </div>
+    </section>
+
+    <section class="screen summary-screen" id="screen-summary">
+      <div class="status-bar detail-status">
+        <div>2:34</div>
+        <div class="status-icons" aria-hidden="true">
+          <div class="signal"><span></span><span></span><span></span><span></span></div>
+          <div class="wifi"></div>
+          <div class="battery"></div>
+        </div>
+      </div>
+
+      <div class="summary-content">
+        <button class="back-button" type="button" onclick="showScreen('screen-home')" aria-label="Back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18 9 12l6-6"></path>
+          </svg>
+        </button>
+
+        <header class="summary-hero">
+          <h1>Today’s Summary</h1>
+          <p>You’re showing up for yourself. Every step counts.</p>
+          <div class="summary-heart">♡</div>
+        </header>
+
+        <section class="summary-main-card">
+          <div class="summary-total">
+            <div class="summary-bell" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 35h16"/>
+                <path d="M18 35V22a6 6 0 0 1 12 0v13"/>
+                <path d="M14 35c2-2 4-5 4-9"/>
+                <path d="M30 26c0 4 2 7 4 9"/>
+                <path d="M21 39a3 3 0 0 0 6 0"/>
+                <path d="M24 6v4M12 11l3 3M36 11l-3 3"/>
+              </svg>
+              <span>♥</span>
+            </div>
+            <div>
+              <div class="summary-label">Total Episodes Today</div>
+              <div class="summary-number">3</div>
+              <div class="summary-value-label">Episodes Detected</div>
+            </div>
+          </div>
+
+          <div class="timeline-section">
+            <h2>When Episodes Occurred</h2>
+            <div class="timeline">
+              <div class="timeline-line"></div>
+              <div class="timeline-tick tick-start"></div>
+              <div class="timeline-tick tick-mid-one"></div>
+              <div class="timeline-tick tick-mid-two"></div>
+              <div class="timeline-tick tick-end"></div>
+              <div class="event event-one">
+                <span>9:15 AM</span>
+                <i></i>
+              </div>
+              <div class="event event-two">
+                <span>1:42 PM</span>
+                <i></i>
+              </div>
+              <div class="event event-three">
+                <span>7:38 PM</span>
+                <i></i>
+              </div>
+              <div class="timeline-hours">
+                <span>8AM</span>
+                <span>12PM</span>
+                <span>4PM</span>
+                <span>10PM</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="triggers-card">
+          <h2>Most Common Triggers Today</h2>
+          <div class="trigger-grid">
+            <div class="trigger-item">
+              <div class="trigger-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 34H14a8 8 0 0 1 0-16 12 12 0 0 1 22 5 7 7 0 0 1-1 14h-5"></path>
+                  <path d="M25 22l-6 10h7l-4 9"></path>
+                </svg>
+              </div>
+              <strong>Stress</strong>
+              <span>Most Common</span>
+            </div>
+            <div class="trigger-item">
+              <div class="trigger-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="15" y="7" width="18" height="34" rx="4"></rect>
+                  <path d="M22 35h4"></path>
+                </svg>
+              </div>
+              <strong>Phone Use</strong>
+              <span>Second Most</span>
+            </div>
+            <div class="trigger-item">
+              <div class="trigger-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 31a9 9 0 1 1 2-17 12 12 0 0 1 22 7 8 8 0 0 1-5 15H18"></path>
+                  <path d="M14 31l-3 6 7-2"></path>
+                  <path d="M21 24h.01M28 24h.01M35 24h.01"></path>
+                </svg>
+              </div>
+              <strong>Boredom</strong>
+              <span>Third Most</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="summary-note">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M19 41c4-13 12-21 20-27" stroke="currentColor" stroke-linecap="round"/>
+            <path d="M26 23c-8 0-13-5-13-13 8 0 13 5 13 13Z" fill="currentColor" opacity=".55"/>
+            <path d="M32 17c-1-8 3-13 10-16 1 8-3 13-10 16Z" fill="currentColor" opacity=".75"/>
+            <path d="M35 30c-7 2-13-1-16-8 7-2 13 1 16 8Z" fill="currentColor" opacity=".7"/>
+          </svg>
+          <div>
+            <strong>Awareness is progress.</strong>
+            <p>You’re building healthier patterns.</p>
+          </div>
+          <span>♥</span>
+        </section>
+      </div>
+    </section>
+
+    <section class="screen weekly-screen" id="screen-weekly-report">
+      <div class="status-bar detail-status">
+        <div>2:34</div>
+        <div class="status-icons" aria-hidden="true">
+          <div class="signal"><span></span><span></span><span></span><span></span></div>
+          <div class="wifi"></div>
+          <div class="battery"></div>
+        </div>
+      </div>
+
+      <div class="weekly-content">
+        <button class="back-button" type="button" onclick="showScreen('screen-home')" aria-label="Back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18 9 12l6-6"></path>
+          </svg>
+        </button>
+
+        <header class="weekly-hero">
+          <h1>Weekly Report</h1>
+          <div class="weekly-leaf" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M19 41c4-13 12-21 20-27" stroke="currentColor" stroke-linecap="round"/>
+              <path d="M26 23c-8 0-13-5-13-13 8 0 13 5 13 13Z" fill="currentColor" opacity=".55"/>
+              <path d="M32 17c-1-8 3-13 10-16 1 8-3 13-10 16Z" fill="currentColor" opacity=".75"/>
+              <path d="M35 30c-7 2-13-1-16-8 7-2 13 1 16 8Z" fill="currentColor" opacity=".7"/>
+            </svg>
+          </div>
+          <p>Awareness leads to change. Great work! ♡</p>
+        </header>
+
+        <section class="weekly-chart-card" role="button" tabindex="0" onclick="showScreen('screen-trigger-analysis')">
+          <div class="weekly-chart-head">
+            <h2>Episodes This Week</h2>
+            <div><span></span> Episodes</div>
+          </div>
+
+          <div class="weekly-chart">
+            <div class="weekly-y-axis">
+              <span>10</span><span>8</span><span>6</span><span>4</span><span>2</span><span>0</span>
+            </div>
+            <div class="weekly-bars">
+              <div class="weekly-bar" style="--value:4" data-value="4" data-day="Mon"></div>
+              <div class="weekly-bar" style="--value:2" data-value="2" data-day="Tue"></div>
+              <div class="weekly-bar" style="--value:5" data-value="5" data-day="Wed"></div>
+              <div class="weekly-bar" style="--value:3" data-value="3" data-day="Thu"></div>
+              <div class="weekly-bar" style="--value:2" data-value="2" data-day="Fri"></div>
+              <div class="weekly-bar" style="--value:1" data-value="1" data-day="Sat"></div>
+              <div class="weekly-bar today" style="--value:1" data-value="1" data-day="Sun"></div>
+              <div class="today-pill">Today</div>
+            </div>
+          </div>
+
+          <div class="weekly-stats">
+            <div class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 34V21h7v13M22 34V14h7v20M32 34V25h7v9"></path>
+                <path d="M11 12l10 8 7-7 10 8"></path>
+              </svg>
+            </div>
+            <div>
+              <strong>This week: 18 episodes</strong>
+              <p>Last week: 24 episodes</p>
+            </div>
+            <div class="improvement">
+              <strong>↓ 25%</strong>
+              <p>improvement</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="weekly-note progress-card">
+          <div class="progress-heart">♥</div>
+          <div>
+            <strong>You’re making progress!</strong>
+            <p>You had 6 fewer episodes this week. Keep going — every small step counts.</p>
+          </div>
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M19 41c4-13 12-21 20-27" stroke="currentColor" stroke-linecap="round"/>
+            <path d="M26 23c-8 0-13-5-13-13 8 0 13 5 13 13Z" fill="currentColor" opacity=".55"/>
+            <path d="M32 17c-1-8 3-13 10-16 1 8-3 13-10 16Z" fill="currentColor" opacity=".75"/>
+            <path d="M35 30c-7 2-13-1-16-8 7-2 13 1 16 8Z" fill="currentColor" opacity=".7"/>
+          </svg>
+        </section>
+
+        <section class="weekly-tip">
+          <div>✦</div>
+          <p>Tip: Continue using your substitute actions and mindful pauses. They’re working!</p>
+        </section>
+      </div>
+
+      <nav class="bottom-nav">
+        <div class="nav-row">
+          <div class="nav-item" onclick="showScreen('screen-home')">
+            <div class="nav-icon"><img src="icon/home.png" alt=""></div>
+            <span>Home</span>
+          </div>
+          <div class="nav-item active">
+            <div class="nav-icon"><img src="icon/graph-analysis.png" alt=""></div>
+            <span>Reports</span>
+          </div>
+          <div class="nav-item" onclick="showScreen('screen-settings')">
+            <div class="nav-icon"><img src="icon/settings.png" alt=""></div>
+            <span>Settings</span>
+          </div>
+        </div>
+      </nav>
+    </section>
+
+    <section class="screen trigger-screen" id="screen-trigger-analysis">
+      <div class="status-bar detail-status">
+        <div>2:34</div>
+        <div class="status-icons" aria-hidden="true">
+          <div class="signal"><span></span><span></span><span></span><span></span></div>
+          <div class="wifi"></div>
+          <div class="battery"></div>
+        </div>
+      </div>
+
+      <div class="trigger-content">
+        <button class="back-button" type="button" onclick="showScreen('screen-weekly-report')" aria-label="Back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18 9 12l6-6"></path>
+          </svg>
+        </button>
+
+        <header class="trigger-hero">
+          <h1>What Triggers You?</h1>
+          <p>Understanding your triggers helps you build better, kinder habits. ♡</p>
+          <svg class="trigger-hero-leaf" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M19 41c4-13 12-21 20-27" stroke="currentColor" stroke-linecap="round"/>
+            <path d="M26 23c-8 0-13-5-13-13 8 0 13 5 13 13Z" fill="currentColor" opacity=".55"/>
+            <path d="M32 17c-1-8 3-13 10-16 1 8-3 13-10 16Z" fill="currentColor" opacity=".75"/>
+            <path d="M35 30c-7 2-13-1-16-8 7-2 13 1 16 8Z" fill="currentColor" opacity=".7"/>
+          </svg>
+          <div class="trigger-sparkle-one">✦</div>
+          <div class="trigger-sparkle-two">✦</div>
+        </header>
+
+        <button class="date-filter" type="button">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="5" width="16" height="15" rx="2"></rect>
+              <path d="M8 3v4M16 3v4M8 11h8M8 15h5"></path>
+            </svg>
+          </span>
+          This Week (12 – 18 May)
+          <b>⌄</b>
+        </button>
+
+        <section class="trigger-analysis-card">
+          <h2>Episodes by Trigger</h2>
+          <p>Percent of total episodes this week</p>
+
+          <div class="trigger-chart-row">
+            <div class="donut" aria-label="Stress 50 percent, Phone Use 30 percent, Boredom 20 percent">
+              <div class="donut-center">
+                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <path d="M19 41c4-13 12-21 20-27" stroke="currentColor" stroke-linecap="round"/>
+                  <path d="M26 23c-8 0-13-5-13-13 8 0 13 5 13 13Z" fill="currentColor" opacity=".55"/>
+                  <path d="M32 17c-1-8 3-13 10-16 1 8-3 13-10 16Z" fill="currentColor" opacity=".75"/>
+                  <path d="M35 30c-7 2-13-1-16-8 7-2 13 1 16 8Z" fill="currentColor" opacity=".7"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="trigger-legend">
+              <div class="legend-row stress">
+                <div class="legend-icon">
+                  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 34H14a8 8 0 0 1 0-16 12 12 0 0 1 22 5 7 7 0 0 1-1 14h-5"></path>
+                    <path d="M25 22l-6 10h7l-4 9"></path>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Stress</strong>
+                  <i><span></span></i>
+                </div>
+                <b>50%</b>
+              </div>
+              <div class="legend-row phone-use">
+                <div class="legend-icon">
+                  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="15" y="7" width="18" height="34" rx="4"></rect>
+                    <path d="M22 35h4"></path>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Phone Use</strong>
+                  <i><span></span></i>
+                </div>
+                <b>30%</b>
+              </div>
+              <div class="legend-row boredom">
+                <div class="legend-icon">
+                  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 31a9 9 0 1 1 2-17 12 12 0 0 1 22 7 8 8 0 0 1-5 15H18"></path>
+                    <path d="M14 31l-3 6 7-2"></path>
+                    <path d="M21 24h.01M28 24h.01M35 24h.01"></path>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Boredom</strong>
+                  <i><span></span></i>
+                </div>
+                <b>20%</b>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="insight-card">
+          <div class="insight-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 29a11 11 0 1 1 12 0c-2 1-3 3-3 5h-6c0-2-1-4-3-5Z"></path>
+              <path d="M21 39h6M21 43h6M24 5V2M9 13l-3-3M39 13l3-3"></path>
+            </svg>
+          </div>
+          <div>
+            <span>Insight</span>
+            <strong>Stress is your most common trigger this week.</strong>
+            <p>Try a short breathing exercise when you feel pressure building.</p>
+          </div>
+          <img class="meditate-img" src="image/yoga.png" alt="" aria-hidden="true">
+        </section>
+
+        <section class="remember-card">
+          <div>♡</div>
+          <p><strong>Remember: You’re not your triggers.</strong><br>Awareness is the first step toward change.</p>
+        </section>
+      </div>
+
+      <nav class="bottom-nav">
+        <div class="nav-row">
+          <div class="nav-item" onclick="showScreen('screen-home')">
+            <div class="nav-icon"><img src="icon/home.png" alt=""></div>
+            <span>Home</span>
+          </div>
+          <div class="nav-item active">
+            <div class="nav-icon"><img src="icon/graph-analysis.png" alt=""></div>
+            <span>Reports</span>
+          </div>
+          <div class="nav-item" onclick="showScreen('screen-settings')">
+            <div class="nav-icon"><img src="icon/settings.png" alt=""></div>
+            <span>Settings</span>
+          </div>
+        </div>
+      </nav>
+    </section>
+
+    <section class="screen settings-screen" id="screen-settings">
+      <div class="status-bar detail-status">
+        <div>2:34</div>
+        <div class="status-icons" aria-hidden="true">
+          <div class="signal"><span></span><span></span><span></span><span></span></div>
+          <div class="wifi"></div>
+          <div class="battery"></div>
+        </div>
+      </div>
+
+      <div class="settings-content">
+        <button class="back-button settings-back" type="button" onclick="goBackFromSettings()" aria-label="Back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18 9 12l6-6"></path>
+          </svg>
+        </button>
+
+        <header class="settings-hero">
+          <h1>Settings</h1>
+          <div class="settings-leaf" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path d="M19 41c4-13 12-21 20-27" stroke="currentColor" stroke-linecap="round"/>
+              <path d="M26 23c-8 0-13-5-13-13 8 0 13 5 13 13Z" fill="currentColor" opacity=".55"/>
+              <path d="M32 17c-1-8 3-13 10-16 1 8-3 13-10 16Z" fill="currentColor" opacity=".75"/>
+              <path d="M35 30c-7 2-13-1-16-8 7-2 13 1 16 8Z" fill="currentColor" opacity=".7"/>
+            </svg>
+          </div>
+          <p>Personalize your experience to support your journey. ♡</p>
+        </header>
+
+        <section class="setting-card">
+          <div class="setting-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round">
+              <path d="M14 12c-6 7 6 10 0 17s6 10 0 17M24 12c-6 7 6 10 0 17s6 10 0 17M34 12c-6 7 6 10 0 17s6 10 0 17"></path>
+            </svg>
+          </div>
+          <div class="setting-body">
+            <h2>1. Vibration Intensity</h2>
+            <p>Adjust how strong the vibration alerts feel.</p>
+            <div class="range-wrap">
+              <input type="range" min="1" max="5" value="3" aria-label="Vibration intensity">
+              <div class="range-labels"><span>Low</span><span>High</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="setting-card">
+          <div class="setting-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 35h16"/>
+              <path d="M18 35V22a6 6 0 0 1 12 0v13"/>
+              <path d="M14 35c2-2 4-5 4-9"/>
+              <path d="M30 26c0 4 2 7 4 9"/>
+              <path d="M21 39a3 3 0 0 0 6 0"/>
+            </svg>
+          </div>
+          <div class="setting-body">
+            <h2>2. Alert Frequency</h2>
+            <p>Choose how often you want to be alerted.</p>
+            <label class="select-wrap">
+              <select class="select-field" aria-label="Alert frequency">
+                <option>Always</option>
+                <option selected>Sometimes</option>
+                <option>Minimal</option>
+              </select>
+            </label>
+            <small>You’ll be alerted intermittently.</small>
+          </div>
+        </section>
+
+        <section class="setting-card">
+          <div class="setting-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M35 28a13 13 0 1 1-15-16 16 16 0 0 0 15 16Z"></path>
+              <path d="M34 9v8M30 13h8"></path>
+            </svg>
+          </div>
+          <div class="setting-body">
+            <h2>3. Quiet Hours</h2>
+            <p>Pause alerts during these hours.</p>
+            <div class="time-row">
+              <label class="select-wrap">
+                <select class="select-field time-select" aria-label="Quiet hours start">
+                  <option>9:00 PM</option>
+                  <option>10:00 PM</option>
+                  <option selected>11:00 PM</option>
+                  <option>12:00 AM</option>
+                </select>
+              </label>
+              <span>to</span>
+              <label class="select-wrap">
+                <select class="select-field time-select" aria-label="Quiet hours end">
+                  <option>6:00 AM</option>
+                  <option selected>7:00 AM</option>
+                  <option>8:00 AM</option>
+                  <option>9:00 AM</option>
+                </select>
+              </label>
+            </div>
+            <small>You won’t receive alerts during this time.</small>
+          </div>
+        </section>
+
+        <button class="save-settings" type="button" onclick="showScreen('screen-settings-saved')">
+          <span>✓</span>
+          Save Settings
+        </button>
+      </div>
+    </section>
+
+    <section class="screen saved-screen" id="screen-settings-saved">
+      <div class="status-bar detail-status">
+        <div>2:34</div>
+        <div class="status-icons" aria-hidden="true">
+          <div class="signal"><span></span><span></span><span></span><span></span></div>
+          <div class="wifi"></div>
+          <div class="battery"></div>
+        </div>
+      </div>
+
+      <div class="saved-content">
+        <div class="saved-art" aria-hidden="true">
+          <div class="saved-sparkle saved-sparkle-one">✦</div>
+          <div class="saved-sparkle saved-sparkle-two">✦</div>
+          <div class="saved-sparkle saved-sparkle-three">✦</div>
+          <div class="saved-dot saved-dot-one"></div>
+          <div class="saved-dot saved-dot-two"></div>
+          <svg class="saved-leaf saved-leaf-left" viewBox="0 0 48 48" fill="none">
+            <path d="M19 41c4-13 12-21 20-27" stroke="currentColor" stroke-linecap="round"/>
+            <path d="M26 23c-8 0-13-5-13-13 8 0 13 5 13 13Z" fill="currentColor" opacity=".45"/>
+            <path d="M32 17c-1-8 3-13 10-16 1 8-3 13-10 16Z" fill="currentColor" opacity=".6"/>
+            <path d="M35 30c-7 2-13-1-16-8 7-2 13 1 16 8Z" fill="currentColor" opacity=".5"/>
+          </svg>
+          <svg class="saved-leaf saved-leaf-right" viewBox="0 0 48 48" fill="none">
+            <path d="M19 41c4-13 12-21 20-27" stroke="currentColor" stroke-linecap="round"/>
+            <path d="M26 23c-8 0-13-5-13-13 8 0 13 5 13 13Z" fill="currentColor" opacity=".45"/>
+            <path d="M32 17c-1-8 3-13 10-16 1 8-3 13-10 16Z" fill="currentColor" opacity=".6"/>
+            <path d="M35 30c-7 2-13-1-16-8 7-2 13 1 16 8Z" fill="currentColor" opacity=".5"/>
+          </svg>
+          <div class="check-circle">
+            <span>✓</span>
+          </div>
+          <div class="saved-heart">♥</div>
+        </div>
+
+        <h1>Settings Saved</h1>
+        <p>Your preferences have been updated.</p>
+        <div class="saved-outline-heart">♡</div>
+      </div>
+
+      <button class="back-home" type="button" onclick="showScreen('screen-home')">Back to Home</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
