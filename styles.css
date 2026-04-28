@@ -91,24 +91,7 @@ body {
 .wifi {
   width: 18px;
   height: 13px;
-  border: 3px solid #050509;
-  border-bottom: 0;
-  border-left-color: transparent;
-  border-right-color: transparent;
-  border-radius: 18px 18px 0 0;
-  position: relative;
-}
-
-.wifi::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -2px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #050509;
-  transform: translateX(-50%);
+  background: url("icon/wi-fi.png") center / contain no-repeat;
 }
 
 .battery {
@@ -1439,6 +1422,7 @@ body {
   box-shadow: var(--shadow);
   padding: 20px 17px 14px;
   margin-bottom: 14px;
+  position: relative;
 }
 
 .weekly-chart-head {
@@ -1462,6 +1446,15 @@ body {
   font-size: 12px;
 }
 
+.chart-link {
+  color: var(--purple);
+  background: #f0ecff;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
 .weekly-chart-head span {
   width: 10px;
   height: 10px;
@@ -1473,8 +1466,8 @@ body {
   display: grid;
   grid-template-columns: 24px 1fr;
   gap: 8px;
-  height: 236px;
-  margin-bottom: 13px;
+  height: 258px;
+  margin-bottom: 8px;
 }
 
 .weekly-y-axis {
@@ -1484,7 +1477,7 @@ body {
   align-items: flex-end;
   color: #6e6a86;
   font-size: 12px;
-  padding-bottom: 34px;
+  padding-bottom: 58px;
 }
 
 .weekly-bars {
@@ -1492,13 +1485,13 @@ body {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  padding-bottom: 34px;
+  padding-bottom: 58px;
 }
 
 .weekly-bars::before {
   content: "";
   position: absolute;
-  inset: 0 0 34px 0;
+  inset: 0 0 58px 0;
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0,
@@ -1514,7 +1507,7 @@ body {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 34px;
+  bottom: 58px;
   height: 1px;
   background: #ddd8e9;
 }
@@ -1562,8 +1555,8 @@ body {
 .today-pill {
   position: absolute;
   right: 0;
-  bottom: -6px;
-  transform: translateX(6px);
+  bottom: 3px;
+  transform: translateX(8px);
   background: #eee8ff;
   color: var(--purple);
   border-radius: 8px;
